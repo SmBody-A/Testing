@@ -1,0 +1,119 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--Стиль для TabControl-->
+    <Style x:Key="HeaderStyle" TargetType="TabItem">
+        <Setter Property="Height" Value="50"/>
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0,1" StartPoint="0,0">
+                    <GradientStop Color="#FFF0F0F0" Offset="0"/>
+                    <GradientStop Color="#FFE5E5E5" Offset="1"/>
+                    <GradientStop Color="#FF8CE683" Offset="0.8"/>
+                    <GradientStop Color="#FF8CE683" Offset="0.2"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Padding" Value="20,0,20,0"/>
+        <Setter Property="FontFamily" Value="Verdana"/>
+    </Style>
+
+
+    <!--Стиль для окон-->
+    <Style x:Key="WinStyle" TargetType="Window">
+        <Setter Property="Background" Value="#FFACD491"/>
+        <Setter Property="ResizeMode" Value="NoResize"/>
+    </Style>
+
+    <!--Стиль для TextBlock у PanelP -->
+    <Style x:Key="MainTBStyle" TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontSize" Value="18"/>
+    </Style>
+    <!--Стиль ТекстБлока в Mainwindow-->
+    <Style x:Key="TBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource MainTBStyle}">
+        <Setter Property="Margin" Value="20,10,0,0"/>
+    </Style>
+
+    <!--Стиль ТекстБлока в Тестировании-->
+    <Style x:Key="TestlockStyle" TargetType="TextBlock" BasedOn="{StaticResource MainTBStyle}">
+        <Setter Property="VerticalAlignment" Value="Bottom"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+
+    <!--Стиль для TextBlock у Сортировки графика -->
+    <Style x:Key="GraphTBlockStyle" TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Margin" Value="10,10,0,0"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="FontSize" Value="24"/>
+    </Style>
+
+    <!--Стиль ТекстБлока при Редактировании данных Пользователя-->
+    <Style x:Key="DataTBStyle" TargetType="TextBlock" BasedOn="{StaticResource TBlockStyle}">
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="FontSize" Value="32"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <!--Стиль Управляющих элементов в Mainwindow-->
+    <Style x:Key="TBoxStyle" TargetType="{x:Type Control}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="VerticalAlignment" Value="Bottom"/>
+        <Setter Property="Width" Value="260"/>
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="Height" Value="30"/>
+        <Setter Property="Margin" Value="20,0,0,0"/>
+    </Style>
+
+
+    <!--Стиль Управляющих элементов в Mainwindow-->
+    <Style x:Key="DataTBoxStyle" TargetType="{x:Type Control}" BasedOn="{StaticResource TBoxStyle}">
+        <Setter Property="Width" Value="260"/>
+        <Setter Property="FontSize" Value="32"/>
+        <Setter Property="Height" Value="50"/>
+        <Setter Property="Width" Value="350"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!--Стиль кнопок у  PanelP-->
+    <Style x:Key="PanelButStyle" TargetType="Button">
+        <Setter Property="Background" Value="#FCD7E1F7"/>
+        <Setter Property="BorderBrush" Value="{x:Null}"/>
+        <Setter Property="Foreground" Value="#FF153400"/>
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+        <Setter Property="FontFamily" Value="Verdana"/>
+        <Setter Property="Height" Value="35"/>
+    </Style>
+
+    <!--Стиль Кнопки в Mainwindow-->
+    <Style x:Key="ButStyle" TargetType="Button" BasedOn="{StaticResource PanelButStyle}">
+        <Setter Property="VerticalAlignment" Value="Bottom"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+    </Style>
+
+    <Style x:Key="ButForTestStyle" TargetType="Button" BasedOn="{StaticResource PanelButStyle}">
+        <Setter Property="Height" Value="50"/>
+        <Setter Property="FontSize" Value="24"/>
+    </Style>
+
+    <!--Стиль Кнопок у Админа-->
+    <Style x:Key="ButStyleAdmin" TargetType="Button" BasedOn="{StaticResource ButStyle}">
+        <Setter Property="Height" Value="60"/>
+        <Setter Property="Width" Value="175"/>
+    </Style>
+
+    <!--Стиль ТекстБлоков на странице Регистрациии в Mainwindow-->
+    <Style x:Key="ForRegStyle" TargetType="TextBlock" BasedOn="{StaticResource TBlockStyle}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+    </Style>
+
+    <!--RadioButton в окне тестирования Tasks-->
+    <Style x:Key="RadioStyle" TargetType="{x:Type Control}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Grid.ColumnSpan" Value="2"/>
+        <Setter Property="Width" Value="500"/>
+    </Style>
+</ResourceDictionary>

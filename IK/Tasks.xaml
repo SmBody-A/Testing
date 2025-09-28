@@ -1,0 +1,47 @@
+﻿<Window x:Class="IK.Tasks"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IK"
+        WindowStartupLocation="CenterScreen"
+        mc:Ignorable="d"
+        Title="Форма тестирования" Height="500" Width="690" ResizeMode="NoResize" FontSize="18">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="399*"/>
+            <ColumnDefinition Width="401*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="3*"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+        </Grid.RowDefinitions>
+        <Rectangle VerticalAlignment="Center" Height="414" Fill="#FFACD491" Margin="10,0,10,0" Grid.ColumnSpan="2" Grid.RowSpan="8" HorizontalAlignment="Left" Width="669"/>
+
+
+        <TextBlock x:Name="TestName"  HorizontalAlignment="Right"                     Style="{StaticResource TestlockStyle}" FontSize="26" TextWrapping="Wrap" Text="Страны и столицы" Height="62" Width="280" Margin="0,0,0,64" Grid.RowSpan="2"/>
+        <TextBlock x:Name="TestTime"  HorizontalAlignment="Right"  Margin="0,0,60,0"  Style="{StaticResource TestlockStyle}" FontSize="36" Grid.Column="1"  Text="59:55" Height="50"    />
+        <TextBlock x:Name="TextQuest" HorizontalAlignment="Left"   Margin="60,0,0,0"  VerticalAlignment="Top"  Style="{StaticResource TestlockStyle}" Grid.Row="1" Text="Выберите столицу Франции" TextWrapping="Wrap" Grid.RowSpan="2" Grid.ColumnSpan="2" Width="350" Height="Auto"/>
+        <TextBlock                    HorizontalAlignment="Center" Margin="0,0,40,0"  Style="{StaticResource TestlockStyle}" Grid.Row="1" Grid.Column="1" Text="Вопрос" />
+        <TextBlock x:Name="NumQuest"  HorizontalAlignment="Right"  Margin="0,0,60,0"  Style="{StaticResource TestlockStyle}" Grid.Row="1" Grid.Column="1" Text="01 / 10" />
+        <TextBlock                    HorizontalAlignment="Center" Margin="0,0,40,0"  Style="{StaticResource TestlockStyle}" Grid.Row="2" Grid.Column="1" Text="Баллы"/>
+        <TextBlock x:Name="NumBall"   HorizontalAlignment="Right"  Margin="0,0,60,0"  Style="{StaticResource TestlockStyle}" Grid.Row="2" Grid.Column="1" Text="0 / 10" />
+
+        <RadioButton x:Name="Radio1" Margin="60,0,0,0" Style="{StaticResource RadioStyle}" Grid.Row="3" Checked="Radio_Checked" IsChecked="True">
+            <TextBlock x:Name="RdbTBlock1" TextWrapping="Wrap"/>
+        </RadioButton>
+        <RadioButton x:Name="Radio2" Margin="60,10,0,0"   Style="{StaticResource RadioStyle}" Grid.Row="4" Grid.RowSpan="2" Checked="Radio_Checked">
+            <TextBlock x:Name="RdbTBlock2" TextWrapping="Wrap"/>
+        </RadioButton>
+        <RadioButton x:Name="Radio3" Margin="60,20,0,0" Style="{StaticResource RadioStyle}" Grid.Row="5" Grid.RowSpan="2" Checked="Radio_Checked">
+            <TextBlock x:Name="RdbTBlock3" TextWrapping="Wrap"/>
+        </RadioButton>
+        <Button x:Name="NextQuestion" Content="Далее" Margin="60,0,0,5"  Style="{StaticResource RadioStyle}" VerticalAlignment="Bottom" Grid.Row="6" Width="91" Background="White" Foreground="#FF3D860D" Click="NextQuestion_Click"/>
+    </Grid>
+</Window>

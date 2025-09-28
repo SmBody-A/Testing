@@ -1,0 +1,408 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище GeneralTestModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Дисциплины">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Название" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Название тестов">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Название_теста" Type="nvarchar" MaxLength="50" />
+          <Property Name="Код_Дисциплины" Type="int" />
+        </EntityType>
+        <EntityType Name="Пользователь">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" Nullable="false" />
+          <Property Name="Фамилия" Type="nvarchar" MaxLength="40" />
+          <Property Name="Имя" Type="nvarchar" MaxLength="20" />
+          <Property Name="Отчество" Type="nvarchar" MaxLength="30" />
+          <Property Name="Логин" Type="nvarchar" MaxLength="25" />
+          <Property Name="Пароль" Type="nvarchar" MaxLength="25" />
+          <Property Name="Код_Роли" Type="int" />
+        </EntityType>
+        <EntityType Name="Результаты">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Код_Теста" Type="int" />
+          <Property Name="Код_Пользователя" Type="int" />
+          <Property Name="Баллы" Type="int" />
+          <Property Name="Оценка" Type="float" />
+          <Property Name="Дата_Прохождения" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="Роли">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Роль" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Тест">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" Nullable="false" />
+          <Property Name="Код_Названия" Type="int" />
+          <Property Name="Номер_вопроса" Type="int" />
+          <Property Name="Вопрос" Type="nvarchar" MaxLength="255" />
+          <Property Name="Вариант1" Type="nvarchar" MaxLength="255" />
+          <Property Name="Вариант2" Type="nvarchar" MaxLength="255" />
+          <Property Name="Вариант3" Type="nvarchar" MaxLength="255" />
+          <Property Name="Ответ" Type="int" />
+        </EntityType>
+        <Association Name="FK_Название тестов_Дисциплины">
+          <End Role="Дисциплины" Type="Self.Дисциплины" Multiplicity="0..1" />
+          <End Role="Название тестов" Type="Self.Название тестов" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Дисциплины">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Название тестов">
+              <PropertyRef Name="Код_Дисциплины" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Пользователь_Роли">
+          <End Role="Роли" Type="Self.Роли" Multiplicity="0..1" />
+          <End Role="Пользователь" Type="Self.Пользователь" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Роли">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Пользователь">
+              <PropertyRef Name="Код_Роли" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Результаты_Пользователь">
+          <End Role="Пользователь" Type="Self.Пользователь" Multiplicity="0..1" />
+          <End Role="Результаты" Type="Self.Результаты" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Пользователь">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Результаты">
+              <PropertyRef Name="Код_Пользователя" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Результаты_Тест">
+          <End Role="Тест" Type="Self.Тест" Multiplicity="0..1" />
+          <End Role="Результаты" Type="Self.Результаты" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Тест">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Результаты">
+              <PropertyRef Name="Код_Теста" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Тест_Название тестов">
+          <End Role="Название тестов" Type="Self.Название тестов" Multiplicity="0..1" />
+          <End Role="Тест" Type="Self.Тест" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Название тестов">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Тест">
+              <PropertyRef Name="Код_Названия" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище GeneralTestModelContainer">
+          <EntitySet Name="Дисциплины" EntityType="Self.Дисциплины" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Название тестов" EntityType="Self.Название тестов" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Пользователь" EntityType="Self.Пользователь" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Результаты" EntityType="Self.Результаты" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Роли" EntityType="Self.Роли" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Тест" EntityType="Self.Тест" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Название тестов_Дисциплины" Association="Self.FK_Название тестов_Дисциплины">
+            <End Role="Дисциплины" EntitySet="Дисциплины" />
+            <End Role="Название тестов" EntitySet="Название тестов" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Пользователь_Роли" Association="Self.FK_Пользователь_Роли">
+            <End Role="Роли" EntitySet="Роли" />
+            <End Role="Пользователь" EntitySet="Пользователь" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Результаты_Пользователь" Association="Self.FK_Результаты_Пользователь">
+            <End Role="Пользователь" EntitySet="Пользователь" />
+            <End Role="Результаты" EntitySet="Результаты" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Результаты_Тест" Association="Self.FK_Результаты_Тест">
+            <End Role="Тест" EntitySet="Тест" />
+            <End Role="Результаты" EntitySet="Результаты" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Тест_Название тестов" Association="Self.FK_Тест_Название тестов">
+            <End Role="Название тестов" EntitySet="Название тестов" />
+            <End Role="Тест" EntitySet="Тест" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="GeneralTestModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Дисциплины">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Название" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Название_тестов" Relationship="Self.FK_Название_тестов_Дисциплины" FromRole="Дисциплины" ToRole="Название_тестов" />
+        </EntityType>
+        <EntityType Name="Название_тестов">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Название_теста" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Код_Дисциплины" Type="Int32" />
+          <NavigationProperty Name="Дисциплины" Relationship="Self.FK_Название_тестов_Дисциплины" FromRole="Название_тестов" ToRole="Дисциплины" />
+          <NavigationProperty Name="Тест" Relationship="Self.FK_Тест_Название_тестов" FromRole="Название_тестов" ToRole="Тест" />
+        </EntityType>
+        <EntityType Name="Пользователь">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" />
+          <Property Name="Фамилия" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
+          <Property Name="Имя" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Отчество" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="Логин" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
+          <Property Name="Пароль" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
+          <Property Name="Код_Роли" Type="Int32" />
+          <NavigationProperty Name="Роли" Relationship="Self.FK_Пользователь_Роли" FromRole="Пользователь" ToRole="Роли" />
+          <NavigationProperty Name="Результаты" Relationship="Self.FK_Результаты_Пользователь" FromRole="Пользователь" ToRole="Результаты" />
+        </EntityType>
+        <EntityType Name="Результаты">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Код_Теста" Type="Int32" />
+          <Property Name="Код_Пользователя" Type="Int32" />
+          <Property Name="Баллы" Type="Int32" />
+          <Property Name="Оценка" Type="Double" />
+          <Property Name="Дата_Прохождения" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="Пользователь" Relationship="Self.FK_Результаты_Пользователь" FromRole="Результаты" ToRole="Пользователь" />
+          <NavigationProperty Name="Тест" Relationship="Self.FK_Результаты_Тест" FromRole="Результаты" ToRole="Тест" />
+        </EntityType>
+        <EntityType Name="Роли">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Роль" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Пользователь" Relationship="Self.FK_Пользователь_Роли" FromRole="Роли" ToRole="Пользователь" />
+        </EntityType>
+        <EntityType Name="Тест">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" />
+          <Property Name="Код_Названия" Type="Int32" />
+          <Property Name="Номер_вопроса" Type="Int32" />
+          <Property Name="Вопрос" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Вариант1" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Вариант2" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Вариант3" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Ответ" Type="Int32" />
+          <NavigationProperty Name="Название_тестов" Relationship="Self.FK_Тест_Название_тестов" FromRole="Тест" ToRole="Название_тестов" />
+          <NavigationProperty Name="Результаты" Relationship="Self.FK_Результаты_Тест" FromRole="Тест" ToRole="Результаты" />
+        </EntityType>
+        <Association Name="FK_Название_тестов_Дисциплины">
+          <End Role="Дисциплины" Type="Self.Дисциплины" Multiplicity="0..1" />
+          <End Role="Название_тестов" Type="Self.Название_тестов" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Дисциплины">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Название_тестов">
+              <PropertyRef Name="Код_Дисциплины" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Тест_Название_тестов">
+          <End Role="Название_тестов" Type="Self.Название_тестов" Multiplicity="0..1" />
+          <End Role="Тест" Type="Self.Тест" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Название_тестов">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Тест">
+              <PropertyRef Name="Код_Названия" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Пользователь_Роли">
+          <End Role="Роли" Type="Self.Роли" Multiplicity="0..1" />
+          <End Role="Пользователь" Type="Self.Пользователь" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Роли">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Пользователь">
+              <PropertyRef Name="Код_Роли" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Результаты_Пользователь">
+          <End Role="Пользователь" Type="Self.Пользователь" Multiplicity="0..1" />
+          <End Role="Результаты" Type="Self.Результаты" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Пользователь">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Результаты">
+              <PropertyRef Name="Код_Пользователя" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Результаты_Тест">
+          <End Role="Тест" Type="Self.Тест" Multiplicity="0..1" />
+          <End Role="Результаты" Type="Self.Результаты" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Тест">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Результаты">
+              <PropertyRef Name="Код_Теста" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="GeneralTestEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Дисциплины" EntityType="Self.Дисциплины" />
+          <EntitySet Name="Название_тестов" EntityType="Self.Название_тестов" />
+          <EntitySet Name="Пользователь" EntityType="Self.Пользователь" />
+          <EntitySet Name="Результаты" EntityType="Self.Результаты" />
+          <EntitySet Name="Роли" EntityType="Self.Роли" />
+          <EntitySet Name="Тест" EntityType="Self.Тест" />
+          <AssociationSet Name="FK_Название_тестов_Дисциплины" Association="Self.FK_Название_тестов_Дисциплины">
+            <End Role="Дисциплины" EntitySet="Дисциплины" />
+            <End Role="Название_тестов" EntitySet="Название_тестов" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Тест_Название_тестов" Association="Self.FK_Тест_Название_тестов">
+            <End Role="Название_тестов" EntitySet="Название_тестов" />
+            <End Role="Тест" EntitySet="Тест" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Пользователь_Роли" Association="Self.FK_Пользователь_Роли">
+            <End Role="Роли" EntitySet="Роли" />
+            <End Role="Пользователь" EntitySet="Пользователь" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Результаты_Пользователь" Association="Self.FK_Результаты_Пользователь">
+            <End Role="Пользователь" EntitySet="Пользователь" />
+            <End Role="Результаты" EntitySet="Результаты" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Результаты_Тест" Association="Self.FK_Результаты_Тест">
+            <End Role="Тест" EntitySet="Тест" />
+            <End Role="Результаты" EntitySet="Результаты" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище GeneralTestModelContainer" CdmEntityContainer="GeneralTestEntities">
+          <EntitySetMapping Name="Дисциплины">
+            <EntityTypeMapping TypeName="GeneralTestModel.Дисциплины">
+              <MappingFragment StoreEntitySet="Дисциплины">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Название" ColumnName="Название" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Название_тестов">
+            <EntityTypeMapping TypeName="GeneralTestModel.Название_тестов">
+              <MappingFragment StoreEntitySet="Название тестов">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Название_теста" ColumnName="Название_теста" />
+                <ScalarProperty Name="Код_Дисциплины" ColumnName="Код_Дисциплины" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Пользователь">
+            <EntityTypeMapping TypeName="GeneralTestModel.Пользователь">
+              <MappingFragment StoreEntitySet="Пользователь">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Фамилия" ColumnName="Фамилия" />
+                <ScalarProperty Name="Имя" ColumnName="Имя" />
+                <ScalarProperty Name="Отчество" ColumnName="Отчество" />
+                <ScalarProperty Name="Логин" ColumnName="Логин" />
+                <ScalarProperty Name="Пароль" ColumnName="Пароль" />
+                <ScalarProperty Name="Код_Роли" ColumnName="Код_Роли" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Результаты">
+            <EntityTypeMapping TypeName="GeneralTestModel.Результаты">
+              <MappingFragment StoreEntitySet="Результаты">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Код_Теста" ColumnName="Код_Теста" />
+                <ScalarProperty Name="Код_Пользователя" ColumnName="Код_Пользователя" />
+                <ScalarProperty Name="Баллы" ColumnName="Баллы" />
+                <ScalarProperty Name="Оценка" ColumnName="Оценка" />
+                <ScalarProperty Name="Дата_Прохождения" ColumnName="Дата_Прохождения" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Роли">
+            <EntityTypeMapping TypeName="GeneralTestModel.Роли">
+              <MappingFragment StoreEntitySet="Роли">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Роль" ColumnName="Роль" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Тест">
+            <EntityTypeMapping TypeName="GeneralTestModel.Тест">
+              <MappingFragment StoreEntitySet="Тест">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Код_Названия" ColumnName="Код_Названия" />
+                <ScalarProperty Name="Номер_вопроса" ColumnName="Номер_вопроса" />
+                <ScalarProperty Name="Вопрос" ColumnName="Вопрос" />
+                <ScalarProperty Name="Вариант1" ColumnName="Вариант1" />
+                <ScalarProperty Name="Вариант2" ColumnName="Вариант2" />
+                <ScalarProperty Name="Вариант3" ColumnName="Вариант3" />
+                <ScalarProperty Name="Ответ" ColumnName="Ответ" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

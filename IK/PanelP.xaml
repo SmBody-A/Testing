@@ -1,0 +1,24 @@
+﻿<Window x:Class="IK.PanelP"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IK"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        Title="Панель пользователя" Height="450" Width="729" FontSize="18" ResizeMode="NoResize">
+    <Grid>
+        <TextBlock                      HorizontalAlignment="Center" VerticalAlignment="Top"    Margin="0,60,0,0"     Height="350" Width="690" Background="#FFACD491"/>
+        <ListBox x:Name="ResList"       HorizontalAlignment="Left"   VerticalAlignment="Center" Margin="40,150,0,0"   Height="140" Width="650" />
+        <ComboBox x:Name="TestChoose"   HorizontalAlignment="Left"   VerticalAlignment="Top"    Margin="40,105,0,0"   Width="650" SelectionChanged="TestChoose_SelectionChanged"/>
+
+        <Button x:Name="TestShow" Content="Выбрать тест" Style="{StaticResource PanelButStyle}" VerticalAlignment="Top"    Margin="0,140,35,0"  Width="150" Click="TestShow_Click"/>
+        <Button x:Name="Exit"     Content="Выход"        Style="{StaticResource PanelButStyle}" VerticalAlignment="Bottom" Margin="0,0,35,25"   Width="120"  Click="Exit_Click"/>
+
+        <TextBlock Text="Выберите тест"              Style="{StaticResource MainTBStyle}" Margin="40,75,0,0" />
+        <TextBlock Text="История прохождения тестов" Style="{StaticResource MainTBStyle}" Margin="40,180,0,0"/>
+
+        <TextBlock HorizontalAlignment="Left" Margin="20,15,0,0" Text="Мои результаты" VerticalAlignment="Top" FontSize="24" FontWeight="Bold"/>
+
+    </Grid>
+</Window>
